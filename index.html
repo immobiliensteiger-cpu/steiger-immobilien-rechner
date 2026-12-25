@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Immobilienbewertung | Steiger Immobilien</title>
+<title>Hausbewertung | Steiger Immobilien</title>
 <style>
 :root{--blue:#174a86;--blue2:#2368ad;--ink:#172334;--muted:#667386;--line:#dce4ee;--bg:#f4f7fb}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,sans-serif}
@@ -24,47 +24,38 @@ footer{padding:17px 30px;border-top:1px solid var(--line);font-size:12px;color:v
 <body><div class="wrap">
 <div class="brand">Steiger Immobilien · Suhl und Umgebung</div>
 <section class="card" style="margin-top:11px">
-<header class="hero"><div class="brand">Kostenlose Ersteinschätzung</div><h1>Was ist Ihre Immobilie wert?</h1>
-<p class="sub">Beantworten Sie einige kurze Fragen und erhalten Sie eine erste Orientierung zum möglichen Marktwert Ihrer Immobilie.</p></header>
+<header class="hero"><div class="brand">Immobilienbewertung · Steiger Immobilien</div><h1>Was ist Ihre Immobilie wert?</h1>
+<p class="sub">Wählen Sie Ihre Immobilienart. Für Ein- und Zweifamilienhäuser erhalten Sie direkt eine erste Wertspanne. Andere Immobilien bewerten wir nach persönlicher Besichtigung vor Ort.</p></header>
 <main>
 <div class="progress"><div class="bar" id="bar"></div></div>
 <form id="valuation">
 <section class="step active">
-<h2>1. Ihre Immobilie</h2><div class="grid">
-<div class="field full"><label for="type">Immobilienart</label><select id="type" required>
-<option value="house">Ein- oder Zweifamilienhaus</option><option value="flat">Eigentumswohnung</option><option value="multi">Mehrfamilienhaus</option><option value="commercial">Gewerbe- / Wohn- und Geschäftshaus</option><option value="land">Unbebautes Grundstück</option></select></div>
-<div class="field"><label for="city">Ort</label><input id="city" required placeholder="z. B. Suhl"></div>
-<div class="field"><label for="postcode">Postleitzahl</label><input id="postcode" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="z. B. 98527" required></div>
-<div class="field"><label for="address">Straße (optional)</label><input id="address" placeholder="Straße und Hausnummer"></div>
+<h2>1. Um welche Immobilie geht es?</h2><div class="grid">
+<div class="field full"><label for="propertyType">Immobilienart *</label><select id="propertyType" required>
+<option value="Ein- oder Zweifamilienhaus">Ein- oder Zweifamilienhaus</option><option value="Mehrfamilienhaus">Mehrfamilienhaus</option><option value="Eigentumswohnung">Eigentumswohnung</option><option value="Grundstück">Grundstück</option><option value="Gewerbeimmobilie">Gewerbeimmobilie</option><option value="Wohn- und Geschäftshaus">Wohn- und Geschäftshaus</option><option value="Sonstige Immobilie">Sonstige Immobilie</option>
+</select><span class="hint">Für Ein- oder Zweifamilienhäuser erhalten Sie eine sofortige erste Wertspanne. Bei allen anderen Immobilienarten ist eine Besichtigung vor Ort erforderlich.</span></div>
+<div class="field"><label for="city">Ort *</label><input id="city" required placeholder="z. B. Suhl"></div>
+<div class="field"><label for="postcode">Postleitzahl *</label><input id="postcode" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="z. B. 98527" required></div>
+<div class="field full"><label for="address">Straße und Hausnummer (optional)</label><input id="address" placeholder="Adresse der Immobilie"></div>
 </div></section>
 <section class="step">
-<h2>2. Objektdaten</h2>
-<div class="grid" id="standardFields">
-<div class="field"><label for="living">Wohnfläche (m²)</label><input id="living" type="number" min="1" step="1" placeholder="z. B. 140"></div>
-<div class="field"><label for="plot">Grundstücksfläche (m²)</label><input id="plot" type="number" min="1" step="1" placeholder="z. B. 650"></div>
-<div class="field"><label for="year">Baujahr</label><input id="year" type="number" min="1800" max="2026" placeholder="z. B. 1985"></div>
+<h2 id="propertyDetailsHeading">2. Angaben zu Ihrer Immobilie</h2><div id="onlineFields"><div class="grid">
+<div class="field"><label for="living">Wohnfläche (m²) *</label><input id="living" type="number" min="20" max="1000" step="1" placeholder="z. B. 140" required></div>
+<div class="field"><label for="plot">Grundstücksfläche (m²) *</label><input id="plot" type="number" min="50" max="20000" step="1" placeholder="z. B. 650" required></div>
+<div class="field"><label for="year">Baujahr *</label><input id="year" type="number" min="1800" max="2026" placeholder="z. B. 1985" required></div>
+<div class="field"><label for="rooms">Anzahl der Zimmer (optional)</label><input id="rooms" type="number" min="1" max="30" placeholder="z. B. 6"></div>
 <div class="field"><label for="condition">Baulicher Zustand</label><select id="condition"><option value="0.84">Renovierungsbedürftig</option><option value="0.94">Gepflegt</option><option value="1" selected>Normal / teilweise modernisiert</option><option value="1.08">Gut modernisiert</option><option value="1.14">Sehr gut / hochwertig</option></select></div>
-<div class="field"><label for="energy">Energetischer Zustand</label><select id="energy"><option value="0.92">Schwach / unsaniert</option><option value="0.97">Durchschnittlich</option><option value="1.03">Gut modernisiert</option></select></div>
-<div class="field"><label for="rooms">Zimmer (optional)</label><input id="rooms" type="number" min="1" max="40" placeholder="z. B. 6"></div>
-</div>
-<div class="grid" id="incomeFields" style="display:none">
-<div class="field full"><label for="rent">Jährliche Nettokaltmiete insgesamt (€)</label><input id="rent" type="number" min="1" placeholder="z. B. 24000"></div>
-<div class="field"><label for="occupancy">Vermietungsstand</label><select id="occupancy"><option value="1">Voll vermietet</option><option value=".95">Teilweise vermietet</option><option value=".88">Leerstand vorhanden</option></select></div>
-<div class="field"><label for="yield">Renditeannahme</label><select id="yield"><option value=".07">7 %</option><option value=".08" selected>8 %</option><option value=".09">9 %</option></select></div>
-</div>
-<div class="grid" id="landFields" style="display:none">
-<div class="field"><label for="landArea">Grundstücksfläche (m²)</label><input id="landArea" type="number" min="1" placeholder="z. B. 800"></div>
-<div class="field"><label for="soil">Bodenrichtwert (€/m²)</label><input id="soil" type="number" min="1" placeholder="z. B. 65"></div>
-<div class="field full hint">Bitte den Bodenrichtwert möglichst aus BORIS Thüringen übernehmen. Ohne Bodenrichtwert kann das Tool keine sinnvolle Grundstücksspanne berechnen.</div>
-</div>
+<div class="field"><label for="energy">Energetischer Zustand</label><select id="energy"><option value="0.92">Schwach / unsaniert</option><option value="0.97" selected>Durchschnittlich</option><option value="1.03">Gut modernisiert</option></select></div>
+</div><p class="fine">Bitte machen Sie möglichst genaue Angaben. Die Grundstücksfläche und der Zustand können den Marktwert deutlich beeinflussen.</p></div>
+<div id="inspectionNotice" class="notice" style="display:none"><strong>Persönliche Bewertung vor Ort</strong><br>Für diese Immobilienart erstellen wir bewusst keinen automatisierten Online-Wert. Eine seriöse Einschätzung erfordert eine persönliche Besichtigung und die Prüfung der individuellen Objektunterlagen. Senden Sie uns Ihre Anfrage – wir stimmen einen Besichtigungstermin mit Ihnen ab.</div>
 </section>
 <section class="step">
 <h2>3. Ihre Verkaufspläne</h2><div class="grid">
-<div class="field"><label for="intention">Was planen Sie?</label><select id="intention"><option>Ich überlege zu verkaufen</option><option>Ich möchte zeitnah verkaufen</option><option>Ich möchte erst einmal den Wert wissen</option><option>Ich suche eine Vermietungs- / Anlageeinschätzung</option></select></div>
+<div class="field"><label for="intention">Was planen Sie?</label><select id="intention"><option>Ich überlege zu verkaufen</option><option>Ich möchte zeitnah verkaufen</option><option>Ich möchte erst einmal den Wert wissen</option></select></div>
 <div class="field"><label for="timeline">Wann kommt ein Verkauf infrage?</label><select id="timeline"><option>Innerhalb der nächsten 3 Monate</option><option>Innerhalb von 6 Monaten</option><option>Innerhalb von 12 Monaten</option><option>Noch völlig offen</option></select></div>
 </div></section>
 <section class="step">
-<h2>4. Ihre Kontaktdaten</h2><p class="sub" style="margin-bottom:17px">Damit wir Ihnen das Ergebnis und auf Wunsch eine persönliche Einschätzung zukommen lassen können.</p>
+<h2>4. Wohin dürfen wir Ihre Einschätzung senden?</h2><p class="sub" style="margin-bottom:17px">Tragen Sie Ihre Kontaktdaten ein. Bei Ein- und Zweifamilienhäusern wird anschließend direkt eine erste Wertspanne angezeigt. Für alle anderen Immobilienarten vereinbaren wir eine Besichtigung vor Ort.</p>
 <div class="grid">
 <div class="field"><label for="name">Vor- und Nachname *</label><input id="name" autocomplete="name" required></div>
 <div class="field"><label for="email">E-Mail-Adresse *</label><input id="email" type="email" autocomplete="email" required></div>
@@ -77,62 +68,28 @@ footer{padding:17px 30px;border-top:1px solid var(--line);font-size:12px;color:v
 </section>
 <div class="actions"><button type="button" class="secondary" id="back" style="visibility:hidden">Zurück</button><button type="button" class="primary" id="next">Weiter</button></div>
 </form>
-<div class="result" id="result" aria-live="polite"><div class="brand">Ihre unverbindliche Ersteinschätzung</div><div class="range" id="range"></div>
-<p id="resultText"></p><div class="notice">Diese automatisierte Ersteinschätzung ersetzt keine individuelle Marktwertermittlung. Lage, Mikrolage, Rechte und Belastungen, Ausstattung, Modernisierungen, tatsächliche Vergleichsverkäufe und Objektbesichtigung können den Wert deutlich verändern.</div>
+<div class="result" id="result" aria-live="polite"><div class="brand" id="resultHeading">Ihre unverbindliche Ersteinschätzung</div><div class="range" id="range"></div>
+<p id="resultText"></p><div class="notice" id="resultNotice">Dies ist eine automatisierte Ersteinschätzung und keine amtliche Wertermittlung oder ein Verkehrswertgutachten. Lage, Grundstückszuschnitt, Ausstattung, Modernisierungen, energetische Merkmale, Rechte und Belastungen sowie tatsächliche Vergleichsverkäufe können den Wert beeinflussen. Für eine fundierte Einschätzung prüfen wir Ihre Immobilie gerne persönlich.</div>
 <p id="sendStatus" class="fine"></p></div>
 </main>
-<footer>Steiger Immobilien · Suhl und Umgebung<br>Ihre Angaben werden nur zur Bearbeitung Ihrer Anfrage gespeichert. Bitte ergänzen Sie vor Veröffentlichung Ihre tatsächlichen Kontaktdaten und einen gültigen Link zu Ihrer Datenschutzerklärung.</footer>
+<footer>Steiger Immobilien · Suhl und Umgebung<br>Die Angaben werden zur Bearbeitung Ihrer Bewertungsanfrage verwendet. Bitte ergänzen Sie vor Veröffentlichung Ihre tatsächlichen Kontaktdaten und einen gültigen Link zu Ihrer Datenschutzerklärung.</footer>
 </section></div>
 <script>
-/* Nach Veröffentlichung der Google Apps Script Web-App hier die URL einsetzen. */
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHNpUm517B36_6CF_cYQIvPvYftg3QrWMgnLn-zQ_dVU2bjj6RmB9_KdDU6_TLAiVv/exec";
-/* Startwerte sind bewusst als zu prüfende Modellparameter gekennzeichnet, keine amtlichen Marktdaten. */
-const RATE = {
-  house: {default: 1500, suhl: 1500, "zella-mehlis": 1450, meiningen: 1850},
-  flat:  {default: 1450, suhl: 1450, "zella-mehlis": 1350, meiningen: 1700}
-};
-const steps=[...document.querySelectorAll('.step')],bar=document.getElementById('bar'),next=document.getElementById('next'),back=document.getElementById('back');
-let idx=0,lastEstimate=null;
+// Vorläufige Modellpreise je m² Wohnfläche; vor öffentlicher Nutzung anhand lokaler Verkäufe validieren.
+const RATE={default:1500,suhl:1500,"zella-mehlis":1450,meiningen:1850,ilmenau:1900,erfurt:2600,coburg:2400};
 const $=id=>document.getElementById(id);
-function update(){steps.forEach((s,i)=>s.classList.toggle('active',i===idx));bar.style.width=((idx+1)/steps.length*100)+'%';back.style.visibility=idx===0?'hidden':'visible';next.textContent=idx===steps.length-1?'Bewertung berechnen':'Weiter';}
-function showFields(){let t=$('type').value;$('standardFields').style.display=['house','flat'].includes(t)?'grid':'none';$('incomeFields').style.display=['multi','commercial'].includes(t)?'grid':'none';$('landFields').style.display=t==='land'?'grid':'none';}
-$('type').addEventListener('change',showFields);showFields();
-function validateStep(){let fields=steps[idx].querySelectorAll('input[required],select[required]');for(let f of fields){if(!f.checkValidity()){f.reportValidity();return false;}}return true;}
+const steps=[...document.querySelectorAll('.step')],bar=document.getElementById('bar'),next=document.getElementById('next'),back=document.getElementById('back');let idx=0;
+const propertyType=$('propertyType');
+function isOnlineType(){return propertyType.value==='Ein- oder Zweifamilienhaus'}
+function updatePropertyFields(){const online=isOnlineType();$('onlineFields').style.display=online?'block':'none';$('inspectionNotice').style.display=online?'none':'block';$('propertyDetailsHeading').textContent=online?'2. Angaben zu Ihrem Haus':'2. Ablauf der persönlichen Bewertung';for(const id of ['living','plot','year'])$(id).required=online;$('rooms').required=false;}
+function update(){steps.forEach((s,i)=>s.classList.toggle('active',i===idx));bar.style.width=((idx+1)/steps.length*100)+'%';back.style.visibility=idx===0?'hidden':'visible';next.textContent=idx===steps.length-1?(isOnlineType()?'Wert berechnen':'Anfrage senden'):'Weiter';}
+function validateStep(){for(const f of steps[idx].querySelectorAll('input[required],select[required]')){if(!f.checkValidity()){f.reportValidity();return false;}}return true;}
+propertyType.addEventListener('change',()=>{updatePropertyFields();update();});
 back.onclick=()=>{if(idx>0){idx--;update();}};
 next.onclick=()=>{if(!validateStep())return;if(idx<steps.length-1){idx++;update();return;}calculateAndSend();};
 function money(n){return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);}
-function calculate(){
- let t=$('type').value, city=$('city').value.trim().toLowerCase(), low,high,method;
- if(t==='land'){let a=+$('landArea').value,b=+$('soil').value;if(!a||!b)throw Error('Bitte Grundstücksfläche und Bodenrichtwert eintragen.');low=a*b*.85;high=a*b*1.15;method='Grundstücksfläche × eingegebener Bodenrichtwert, pauschaler Korridor ±15 %.';}
- else if(['multi','commercial'].includes(t)){let r=+$('rent').value,y=+$('yield').value,v=+$('occupancy').value;if(!r)throw Error('Bitte jährliche Nettokaltmiete eintragen.');let n=r*v;low=n/(y+.01);high=n/(y-.01);method='Vereinfachte Ertragsorientierung auf Basis der Nettokaltmiete und einer ausgewählten Renditeannahme.';}
- else {let a=+$('living').value;if(!a)throw Error('Bitte Wohnfläche eintragen.');let key=t==='house'?'house':'flat';let base=RATE[key][city]||RATE[key].default;let cond=+$('condition').value,energy=+$('energy').value,year=+$('year').value;let age=year?Math.max(.88,Math.min(1.05,1+(year-2000)*.0015)):1;let v=a*base*cond*energy*age;low=v*.88;high=v*1.12;method='Pauschale Wohnflächen-Kalkulation mit vorläufigen, zu validierenden Modellpreisen und vereinfachten Zu-/Abschlägen.';}
- return {low,high,method};
-}
-async function calculateAndSend(){
- try{
-  lastEstimate=calculate();
-  $('range').textContent=money(lastEstimate.low)+' – '+money(lastEstimate.high);
-  $('resultText').textContent=lastEstimate.method;
-  $('result').classList.add('show');
-  const lead={
-   createdAt:new Date().toISOString(),business:"Steiger Immobilien",
-   propertyType:$('type').selectedOptions[0].text,city:$('city').value,postcode:$('postcode').value,address:$('address').value,
-   livingArea:$('living').value,plotArea:$('plot').value,yearBuilt:$('year').value,condition:$('condition').selectedOptions[0].text,
-   energy:$('energy').selectedOptions[0].text,rooms:$('rooms').value,annualRent:$('rent').value,
-   occupancy:$('occupancy')?.selectedOptions[0]?.text||"",yieldAssumption:$('yield')?.value||"",
-   landArea:$('landArea').value,soilValue:$('soil').value,intention:$('intention').value,timeline:$('timeline').value,
-   name:$('name').value,email:$('email').value,phone:$('phone').value,preferredContact:$('preferred').value,
-   consent:$('consent').checked,marketingConsent:$('marketing').checked,estimatedLow:Math.round(lastEstimate.low),estimatedHigh:Math.round(lastEstimate.high),method:lastEstimate.method,
-   website:$('website').value
-  };
-  if(lead.website){$('sendStatus').textContent='Anfrage konnte nicht verarbeitet werden.';return;}
-  if(!lead.consent){$('sendStatus').textContent='Bitte bestätigen Sie die Datenschutzhinweise.';return;}
-  if(!GOOGLE_SCRIPT_URL.startsWith('https://script.google.com/')){$('sendStatus').textContent='Die Wertspanne wurde berechnet. Die Lead-Speicherung ist noch nicht aktiviert: Google-Script-URL fehlt.';return;}
-  next.disabled=true;$('sendStatus').textContent='Ihre Anfrage wird übermittelt …';
-  await fetch(GOOGLE_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lead)});
-  $('sendStatus').textContent='Vielen Dank! Ihre Anfrage wurde zur Übermittlung gesendet. Steiger Immobilien meldet sich bei Ihnen.';
-  next.style.display='none';back.style.display='none';
- }catch(e){alert(e.message);}
-}
-update();
+function calculate(){const area=+$('living').value,plot=+$('plot').value,year=+$('year').value;if(!area||!plot||!year)throw Error('Bitte Wohnfläche, Grundstücksfläche und Baujahr vollständig eintragen.');const city=$('city').value.trim().toLowerCase().replace(/\s+/g,'-');const base=RATE[city]||RATE.default;const condition=+$('condition').value,energy=+$('energy').value;const ageFactor=Math.max(.82,Math.min(1.05,1+(year-2000)*.0015));const livingValue=area*base*condition*energy*ageFactor;const plotAdjustment=Math.max(-.08,Math.min(.12,(plot-600)/10000));const center=livingValue*(1+plotAdjustment);return {low:center*.88,high:center*1.12,method:'Vereinfachte Wohnflächen-Kalkulation mit vorläufigen regionalen Modellpreisen sowie Zu- und Abschlägen für Baujahr, Zustand, Energie und Grundstücksgröße.'};}
+async function calculateAndSend(){try{const online=isOnlineType();const estimate=online?calculate():null;if(online){$('resultHeading').textContent='Ihre unverbindliche Ersteinschätzung für Ihr '+propertyType.value;$('range').textContent=money(estimate.low)+' – '+money(estimate.high);$('resultText').textContent=estimate.method;$('resultNotice').textContent='Dies ist eine automatisierte Ersteinschätzung und keine amtliche Wertermittlung oder ein Verkehrswertgutachten. Lage, Grundstückszuschnitt, Ausstattung, Modernisierungen, energetische Merkmale, Rechte und Belastungen sowie tatsächliche Vergleichsverkäufe können den Wert beeinflussen.';}else{$('resultHeading').textContent='Vielen Dank für Ihre Anfrage';$('range').textContent='Besichtigung vor Ort erforderlich';$('resultText').textContent='Für '+propertyType.value+' erstellen wir keinen automatisierten Online-Wert. Wir melden uns zur Abstimmung eines persönlichen Besichtigungstermins.';$('resultNotice').textContent='Eine fundierte Bewertung erfolgt nach Besichtigung und Prüfung der objektspezifischen Unterlagen.';}$('result').classList.add('show');const lead={createdAt:new Date().toISOString(),business:'Steiger Immobilien',propertyType:propertyType.value,city:$('city').value,postcode:$('postcode').value,address:$('address').value,livingArea:$('living').value,plotArea:$('plot').value,yearBuilt:$('year').value,condition:$('condition').selectedOptions[0].text,energy:$('energy').selectedOptions[0].text,rooms:$('rooms').value,annualRent:'',occupancy:'',yieldAssumption:'',landArea:'',soilValue:'',intention:$('intention').value,timeline:$('timeline').value,name:$('name').value,email:$('email').value,phone:$('phone').value,preferredContact:$('preferred').value,consent:$('consent').checked,marketingConsent:$('marketing').checked,estimatedLow:estimate?Math.round(estimate.low):'',estimatedHigh:estimate?Math.round(estimate.high):'',method:estimate?estimate.method:'Persönliche Besichtigung vor Ort erforderlich.',website:$('website').value};if(lead.website){$('sendStatus').textContent='Anfrage konnte nicht verarbeitet werden.';return;}if(!lead.consent){$('sendStatus').textContent='Bitte bestätigen Sie die Datenschutzhinweise.';return;}next.disabled=true;$('sendStatus').textContent='Ihre Anfrage wird übermittelt …';await fetch(GOOGLE_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lead)});$('sendStatus').textContent='Vielen Dank! Ihre Anfrage wurde gesendet. Steiger Immobilien meldet sich bei Ihnen.';next.style.display='none';back.style.display='none';}catch(e){alert(e.message);}}
+updatePropertyFields();update();
 </script></body></html>
